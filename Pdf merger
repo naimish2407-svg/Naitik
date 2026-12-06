@@ -1,0 +1,27 @@
+#3 pdf merge 
+from PyPDF2 import PdfWriter
+import os
+import time
+def fun():
+    while True:
+        
+        access_password = (input("Enter the password to access the pdf files: "))
+        merger = PdfWriter()
+        
+        if access_password != '4562':
+            print('ERROR PASSWORD') 
+             
+        elif access_password == '4562':
+            print('Wait file is pending')
+            time.sleep(5)
+            file = [file for file in os.listdir() if file.endswith(".pdf")]
+            print('The pdf files are ', file)   
+    
+        #    raise NameError('System Error: You are not allowed')
+            for pdf in file:
+            #if pdf.endswith(".pdf"):
+                merger.append(pdf)
+            merger.write("Sole.pdf")
+            break
+        merger.close()
+fun()
