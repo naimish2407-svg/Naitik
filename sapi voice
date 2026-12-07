@@ -1,0 +1,10 @@
+#digital voice
+import win32com.client as wincl 
+
+speaker = wincl.Dispatch('SAPI.SpVoice')
+speaker.Rate = 5
+l = ["Neha", "Aman", "Rohan", "Priya", "Kabir", "Ananya", "Vikram"]
+#speaker.Rate(2)
+for i in l:
+    speaker.Speak(f"shoutout to{l}")
+    print("shoutout ")
